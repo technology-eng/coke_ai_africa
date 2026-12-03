@@ -511,6 +511,9 @@ export interface TurfWaterfallRow {
 
 export interface TurfResponse {
   base_n: number;
+  weighted?: boolean;
+  weighted_base?: number | null;
+  effective_base?: number | null;
   matched_respondents?: number;
   /** Respondents dropped for having an incomplete utility vector. */
   incomplete_dropped?: number;

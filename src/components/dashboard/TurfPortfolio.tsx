@@ -111,12 +111,25 @@ export function TurfPortfolio({
       footnote={
         data?.rule && (
           <>
-            Base n = {formatCount(data.base_n)}. Reached means {data.rule.description} — a
-            property of each respondent, not of the portfolio, so the two numbers are
-            independent: a portfolio of {data.portfolio?.size ?? data.size} is scored against
-            everyone's own top {data.rule.top_n}. On this base the average person is reached by{" "}
-            {formatNumber(data.rule.mean_items_reaching, 1)} of the {data.items.length}{" "}
-            benefits, and frequency cannot exceed {data.rule.top_n} for the same reason.
+            Base n = {formatCount(data.base_n)}
+            {data.weighted && data.weighted_base != null && (
+              <> (weighted base {formatNumber(data.weighted_base, 0)})</>
+            )}
+            . Reached means {data.rule.description} — a property of each respondent, not of the
+            portfolio
+            {data.rule.rule === "top_n" && (
+              <>
+                , so the two numbers are independent: a portfolio of{" "}
+                {data.portfolio?.size ?? data.size} is scored against everyone's own top{" "}
+                {data.rule.top_n}
+              </>
+            )}
+            . On this base the average person is reached by{" "}
+            {formatNumber(data.rule.mean_items_reaching, 1)} of the {data.items.length} benefits
+            {data.rule.rule === "top_n" && (
+              <>, and frequency cannot exceed {data.rule.top_n} for the same reason</>
+            )}
+            .
             {p && !p.exhaustive && (
               <>
                 {" "}
@@ -137,8 +150,10 @@ export function TurfPortfolio({
                 Headcounts are each percentage applied to the{" "}
                 <b>{formatPeople(pop)}</b> people this cut represents —{" "}
                 {data.population?.source ?? "UN population estimates"}, scaled market by market
-                by the survey's own composition. The percentages themselves are unweighted, so
-                the two always reconcile.
+                by the survey's own composition.{" "}
+                {data.weighted
+                  ? "Reach percentages are weighted, and headcounts are projected from them, so the two reconcile."
+                  : "The percentages themselves are unweighted, so the two always reconcile."}
               </>
             )}
           </>
