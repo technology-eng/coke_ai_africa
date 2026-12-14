@@ -683,3 +683,58 @@ export interface HomeMarketResponse {
   warning?: string;
   code?: "NOT_LOADED";
 }
+
+export type ReportMode = "separate" | "aggregated";
+
+export interface ReportColumn {
+  key: string;
+  label: string;
+  base_n: number;
+  is_total: boolean;
+}
+
+export interface ReportCell {
+  text: string;
+  flag: "up" | "down" | null;
+  bold: boolean;
+  color: string | null;
+}
+
+export interface ReportRow {
+  label: string;
+  sublabel: string | null;
+  color: string | null;
+  cells: ReportCell[];
+}
+
+export interface ReportChart {
+  type: "line";
+  categories: string[];
+  series: { name: string; values: (number | null)[] }[];
+  y_suffix: string;
+}
+
+export interface ReportSection {
+  id: string;
+  default_title: string;
+  subtitle: string;
+  available: boolean;
+  note: string | null;
+  header: string[];
+  rows: ReportRow[];
+  chart: ReportChart | null;
+  legend: { label: string; color: string }[] | null;
+  footnote: string | null;
+}
+
+export interface ReportResponse {
+  mode: ReportMode;
+  columns: ReportColumn[];
+  filters_note: string | null;
+  platform_colors: Record<string, string>;
+  sections: ReportSection[];
+}
+
+export interface ReportTitlesResponse {
+  titles: Record<string, string>;
+}

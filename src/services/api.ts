@@ -13,6 +13,8 @@ import type {
   MarketsResponse,
   MetaResponse,
   RankingResponse,
+  ReportResponse,
+  ReportTitlesResponse,
   SegmentsResponse,
   TurfMetaResponse,
   TurfResponse,
@@ -217,5 +219,20 @@ export async function getTurf(
 
 export async function getTurfMeta(): Promise<TurfMetaResponse> {
   const { data } = await api.get("/maxdiff/turf/meta");
+  return data;
+}
+
+export async function getReport(params: ApiParams): Promise<ReportResponse> {
+  const { data } = await api.get("/report", { params: withVariant(params) });
+  return data;
+}
+
+export async function getReportTitles(params: ApiParams): Promise<ReportTitlesResponse> {
+  const { data } = await api.post("/report/titles", {}, { params: withVariant(params) });
+  return data;
+}
+
+export async function exportReport(params: ApiParams, titles: Record<string, string>): Promise<Blob> {
+  const { data } = await api.post("/report/export", { titles }, { params: withVariant(params), responseType: "blob" });
   return data;
 }
