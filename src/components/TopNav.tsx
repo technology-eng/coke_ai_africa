@@ -1,7 +1,7 @@
 import { LogOut, RefreshCw, Sparkles } from "lucide-react";
 import { aiName, brandMark, brandTitle, hasHome, hasPlatformDashboard } from "@/lib/region";
 import { useLocation, useNavigate } from "react-router-dom";
-import { getAuthEmail, logout } from "@/lib/auth";
+import { getAuthEmail, hasReports, logout } from "@/lib/auth";
 import { cn } from "@/lib/utils";
 
 /**
@@ -54,6 +54,7 @@ export function TopNav({
                 : []),
               ["/maxdiff", "Benefits Dashboard"],
               ["/platform-dashboard", "Benefits Platform Dashboard"],
+              ...(hasReports() ? [["/reports", "Reports"]] : []),
             ] as [string, string][]).map(([to, label]) => (
               <button
                 key={to}

@@ -105,6 +105,7 @@ export interface DashboardFilters {
 }
 
 export const TURF_DEFAULT_SIZE = 5;
+export const TURF_DEFAULT_RULE = "count_score";
 export const TURF_DEFAULT_TOP_N = 3;
 export const TURF_DEFAULT_THRESHOLD = 60;
 export const TURF_DEFAULT_COUNT_THRESHOLD = 50;
@@ -144,7 +145,7 @@ function read(p: URLSearchParams): DashboardFilters {
   const extended = hasNeedStates();
   const k = extended ? p.get("segment_k") : null;
   const seg = extended ? p.get("segment") : null;
-  const rule = p.get("rule") || "top_n";
+  const rule = p.get("rule") || TURF_DEFAULT_RULE;
   return {
     demo,
     subcategory: parseStringList(p.get("subcategory")),
@@ -374,8 +375,8 @@ export function useDashboardFilters() {
   const setTurfRule = useCallback(
     (rule: string, opts: { topN?: number; threshold?: number } = {}) => {
       update((next) => {
-        const previous = next.get("rule") || "top_n";
-        if (rule === "top_n") next.delete("rule");
+        const previous = next.get("rule") || TURF_DEFAULT_RULE;
+        if (rule === TURF_DEFAULT_RULE) next.delete("rule");
         else next.set("rule", rule);
         if (opts.topN !== undefined) {
           if (opts.topN === TURF_DEFAULT_TOP_N) next.delete("top_n");

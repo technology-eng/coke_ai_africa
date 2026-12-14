@@ -4,7 +4,9 @@ import { DashboardPage } from "./pages/DashboardPage";
 import { LoginPage } from "./pages/LoginPage";
 import { NoAccessPage } from "./pages/NoAccessPage";
 import { PlatformHomePage, TopPlatformsPage } from "./pages/PlatformHomePage";
+import { ReportsPage } from "./pages/ReportsPage";
 import { hasHome, hasPlatformDashboard } from "./lib/region";
+import { hasReports } from "./lib/auth";
 import { RequireAuth } from "./components/RequireAuth";
 
 /**
@@ -50,6 +52,16 @@ export default function App() {
           element={
             <RequireAuth>
               <DashboardPage key="platform" view="platform" />
+            </RequireAuth>
+          }
+        />
+      )}
+      {hasPlatformDashboard() && hasReports() && (
+        <Route
+          path="/reports"
+          element={
+            <RequireAuth>
+              <ReportsPage />
             </RequireAuth>
           }
         />

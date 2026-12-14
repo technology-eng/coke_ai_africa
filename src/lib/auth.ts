@@ -37,6 +37,17 @@ export function getAuthEmail(): string | null {
   return window.localStorage.getItem(EMAIL_KEY);
 }
 
+const REPORT_EMAILS = new Set([
+  "vignesh.m@smytten.com",
+  "faizan.d@smytten.com",
+  "devanathan.srinivasan@brand-scapes.com",
+  "devsrinivasan@coca-cola.com",
+]);
+
+export function hasReports(): boolean {
+  return REPORT_EMAILS.has((getAuthEmail() || "").toLowerCase());
+}
+
 export function getToken(): string | null {
   if (typeof window === "undefined") return null;
   return window.localStorage.getItem(TOKEN_KEY);
