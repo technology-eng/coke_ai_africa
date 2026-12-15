@@ -42,6 +42,7 @@ const REPORT_EMAILS = new Set([
   "faizan.d@smytten.com",
   "devanathan.srinivasan@brand-scapes.com",
   "devsrinivasan@coca-cola.com",
+  "yusuf.shaikh@brand-scapes.com",
 ]);
 
 export function hasReports(): boolean {
