@@ -1,4 +1,4 @@
-import axios from "axios";
+import axios, { AxiosError } from "axios";
 import { API_BASE_URL } from "@/ENV";
 import { appBase, getRegion, operatingUnits, regionInfo } from "@/lib/region";
 import { getToken, isLoggedIn, logout } from "@/lib/auth";
@@ -222,14 +222,32 @@ export async function getTurfMeta(): Promise<TurfMetaResponse> {
   return data;
 }
 
+const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+
+async function pollReport<T>(call: () => Promise<{ status: number; data: unknown }>): Promise<T> {
+  const deadline = Date.now() + 10 * 60 * 1000;
+  let networkFailures = 0;
+  for (;;) {
+    try {
+      const res = await call();
+      networkFailures = 0;
+      if (res.status !== 202) return res.data as T;
+    } catch (error) {
+      const err = error as AxiosError;
+      if (err.response || ++networkFailures > 3) throw error;
+    }
+    if (Date.now() > deadline) throw new Error("The report is taking too long to prepare. Try again.");
+    await sleep(3000);
+  }
+}
+
 export async function getReport(params: ApiParams): Promise<ReportResponse> {
-  const { data } = await api.get("/report", { params: withVariant(params) });
-  return data;
+  return pollReport<ReportResponse>(() => api.get("/report", { params: withVariant(params) }));
 }
 
 export async function getReportTitles(params: ApiParams): Promise<ReportTitlesResponse> {
-  const { data } = await api.post("/report/titles", {}, { params: withVariant(params) });
-  return data;
+  return pollReport<ReportTitlesResponse>(() =>
+    api.post("/report/titles", {}, { params: withVariant(params) }));
 }
 
 export async function exportReport(params: ApiParams, titles: Record<string, string>): Promise<Blob> {
